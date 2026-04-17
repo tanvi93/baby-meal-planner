@@ -1,0 +1,17 @@
+<form [formGroup]="mealForm" (ngSubmit)="onSubmit()">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Meal Title</mat-label>
+    <input matInput formControlName="title">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Description</mat-label>
+    <textarea matInput formControlName="body"></textarea>
+  </mat-form-field>
+
+  <button mat-raised-button color="accent" type="submit">
+    Save
+  </button>
+
+</form>

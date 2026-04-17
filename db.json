@@ -1,0 +1,35 @@
+{
+  "meals": [
+    {
+      "title": "suji halwa",
+      "body": "roast suji on low flame adding ghee to it. Add hot water and cook thoroughly. ",
+      "id": "lqYYP8oKwGk"
+    },
+    {
+      "title": "ragi porridge",
+      "body": "cook 1 spoon sprouted ragi powder on low flame for 5-10min in 2 cups of water.",
+      "id": "W2dNL9hSpGo"
+    },
+    {
+      "title": "oats makhana poha cereal",
+      "body": "1 cup poha, 1 cup makhana and half cup oats.",
+      "id": "4O91aVEvnw0"
+    },
+    {
+      "title": "rice and moong dal cereal",
+      "body": "cook well in water for 4-5min.",
+      "id": "SxhnkbpkyuY"
+    },
+    {
+      "title": "banana smash",
+      "body": "slice banana excluding inner seed part and smash it with fork.",
+      "id": "V_e2Aacezo8"
+    },
+    {
+      "title": "apple puree",
+      "body": "Peel apple skin. Cut into small pieces and steam still soft. Grind and serve warm.",
+      "id": "g8mfi2edVV8"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
