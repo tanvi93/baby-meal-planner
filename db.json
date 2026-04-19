@@ -1,13 +1,8 @@
 {
   "meals": [
     {
-      "title": "suji halwa",
-      "body": "roast suji on low flame adding ghee to it. Add hot water and cook thoroughly. ",
-      "id": "lqYYP8oKwGk"
-    },
-    {
       "title": "ragi porridge",
-      "body": "cook 1 spoon sprouted ragi powder on low flame for 5-10min in 2 cups of water.",
+      "body": "Cook one spoon sprouted ragi powder on low flame for 5-10min in two cups of water.",
       "id": "W2dNL9hSpGo"
     },
     {
@@ -24,11 +19,6 @@
       "title": "banana smash",
       "body": "slice banana excluding inner seed part and smash it with fork.",
       "id": "V_e2Aacezo8"
-    },
-    {
-      "title": "apple puree",
-      "body": "Peel apple skin. Cut into small pieces and steam still soft. Grind and serve warm.",
-      "id": "g8mfi2edVV8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MealService } from '../../services/meal';
-import { Subject, switchMap, startWith } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { Observable } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -11,8 +11,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-meal-list',
   standalone: true,
-  imports: [CommonModule,
-    RouterModule,
+  imports: [
+    CommonModule, 
+    RouterModule, 
     MatCardModule,
     MatButtonModule,
     MatSnackBarModule
@@ -20,23 +21,25 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   templateUrl: './meal-list.html',
   styleUrls: ['./meal-list.scss']
 })
-export class MealList {
+export class MealList implements OnInit {
 
-  private refresh$ = new Subject<void>();
+  meals$!: Observable<any[]>;
 
-  meals$ = this.refresh$.pipe(
-    startWith(null),
-    switchMap(() => this.mealService.getMeals())
-  );
+  constructor(private mealService: MealService, private snackBar: MatSnackBar) {}
 
-  constructor(private mealService: MealService,private snackBar: MatSnackBar) {}
-
-  deleteMeal(id: string) {
-    this.mealService.deleteMeal(id).subscribe(() => {
-      this.refresh$.next(); // 🔥 trigger reload properly
-      this.snackBar.open('Meal Deleted!', 'Close', {
-        duration: 2000
-      });
-    });
+  ngOnInit() {
+    this.meals$ = this.mealService.meals$; // ✅ state binding
+    this.mealService.loadMeals();          // ✅ initial load
   }
+
+ deleteMeal(id: string) {
+  this.mealService.deleteMeal(id).subscribe(() => {
+
+    this.snackBar.open('Meal added 🍽️', 'Close', {
+  duration: 2000,
+  panelClass: ['snackbar-success']
+});
+
+  });
+}
 }

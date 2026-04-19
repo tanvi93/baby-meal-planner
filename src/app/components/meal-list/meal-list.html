@@ -1,7 +1,7 @@
 <div class="container">
 
   <div class="header">
-    <h2>🍽️ Baby Meal Planner</h2>
+    <h1>🍽️ Baby Meal Planner</h1>
     <button mat-raised-button color="primary" routerLink="/add">
       + Add Meal
     </button>
@@ -9,31 +9,39 @@
 
   <div *ngIf="meals$ | async as meals; else loading">
 
-    <mat-card *ngFor="let meal of meals" class="meal-card">
+    <div class="grid fade-in">
+      <mat-card *ngFor="let meal of meals" class="meal-card">
 
-      <mat-card-title>{{ meal.title }}</mat-card-title>
-      <mat-card-content>
-        <p>{{ meal.body }}</p>
-      </mat-card-content>
+  <!-- Top content -->
+  <div class="card-content">
+    <mat-card-title>{{ meal.title }}</mat-card-title>
+    <mat-card-content>
+      <p>{{ meal.body }}</p>
+    </mat-card-content>
+  </div>
 
-      <mat-card-actions>
-        <button mat-stroked-button color="primary"
-                [routerLink]="['/edit', meal.id]">
-          Edit
-        </button>
+  <!-- Bottom actions -->
+  <mat-card-actions class="actions">
+    <button mat-stroked-button color="primary"
+            [routerLink]="['/edit', meal.id]">
+      Edit
+    </button>
 
-        <button mat-stroked-button color="warn"
-                (click)="deleteMeal(meal.id)">
-          Delete
-        </button>
-      </mat-card-actions>
+    <button mat-stroked-button color="warn"
+        (click)="deleteMeal(meal.id)">
+  Delete
+</button>
+  </mat-card-actions>
 
-    </mat-card>
+</mat-card>
+    </div>
 
   </div>
 
   <ng-template #loading>
-    <p class="loading">Loading meals...</p>
+    <div class="loading">
+      <p>Loading meals...</p>
+    </div>
   </ng-template>
 
 </div>

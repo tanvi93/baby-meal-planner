@@ -1,17 +1,23 @@
-<form [formGroup]="mealForm" (ngSubmit)="onSubmit()">
+<div class="form-container">
 
-  <mat-form-field appearance="outline">
-    <mat-label>Meal Title</mat-label>
-    <input matInput formControlName="title">
-  </mat-form-field>
+  <h2>{{ mealId ? 'Edit Meal' : 'Add Meal' }}</h2>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Description</mat-label>
-    <textarea matInput formControlName="body"></textarea>
-  </mat-form-field>
+  <form [formGroup]="mealForm" (ngSubmit)="onSubmit()">
 
-  <button mat-raised-button color="accent" type="submit">
-    Save
-  </button>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Meal Title</mat-label>
+      <input matInput formControlName="title">
+    </mat-form-field>
 
-</form>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput rows="4" formControlName="body"></textarea>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">
+      Save
+    </button>
+
+  </form>
+
+</div>

@@ -50,36 +50,33 @@ loadMeal() {
   });
 }
 
- onSubmit() {
+onSubmit() {
   if (this.mealForm.valid) {
 
     if (this.mealId) {
       // EDIT
       this.mealService.updateMeal(this.mealId, this.mealForm.value)
-        .subscribe(() => {
+  .subscribe(() => {
+    this.snackBar.open('Meal updated ✏️', 'Close', {
+      duration: 2000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top'
+    });
 
-          this.snackBar.open('Meal Updated Successfully!', 'Close', {
-            duration: 2500,
-            horizontalPosition: 'center',
-            verticalPosition: 'top'
-          });
-
-          this.router.navigate(['/']); // redirect
-        });
+    this.router.navigate(['/']);
+  });
 
     } else {
       // ADD
       this.mealService.addMeal(this.mealForm.value)
-        .subscribe(() => {
+  .subscribe(() => {
+    this.snackBar.open('Meal added 🍽️', 'Close', {
+  duration: 2000,
+  panelClass: ['snackbar-success']
+});
 
-          this.snackBar.open('Meal Added Successfully!', 'Close', {
-            duration: 2500,
-            horizontalPosition: 'center',
-            verticalPosition: 'top'
-          });
-
-          this.router.navigate(['/']); // redirect
-        });
+    this.router.navigate(['/']);
+  });
     }
 
   }

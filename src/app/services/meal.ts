@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Meal } from '../models/meal';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -10,28 +8,53 @@ import { BehaviorSubject } from 'rxjs';
 export class MealService {
 
   private apiUrl = 'http://localhost:3000/meals';
+
   private mealsSubject = new BehaviorSubject<any[]>([]);
-  meals$ = this.mealsSubject.asObservable();
+  meals$: Observable<any[]> = this.mealsSubject.asObservable();
 
   constructor(private http: HttpClient) {}
 
- getMeals() {
-  return this.http.get<any[]>(this.apiUrl);
-}
+  // 🔹 Load all meals
+  loadMeals() {
+    this.http.get<any[]>(this.apiUrl).subscribe(data => {
+      this.mealsSubject.next(data);
+    });
+  }
 
-addMeal(meal: Meal): Observable<Meal> {
-  return this.http.post<Meal>(this.apiUrl, meal);
-}
+  // 🔹 Add meal
+  addMeal(meal: any) {
+    return this.http.post<any>(this.apiUrl, meal).pipe(
+      tap((newMeal) => {
+        const current = this.mealsSubject.value;
+        this.mealsSubject.next([...current, newMeal]);
+      })
+    );
+  }
 
-deleteMeal(id: string) {
-  return this.http.delete(`${this.apiUrl}/${id}`);
-}
+  // 🔹 Update meal
+  updateMeal(id: string, meal: any) {
+    return this.http.put<any>(`${this.apiUrl}/${id}`, meal).pipe(
+      tap((updatedMeal) => {
+        const updatedList = this.mealsSubject.value.map(m =>
+          m.id === id ? updatedMeal : m
+        );
+        this.mealsSubject.next(updatedList);
+      })
+    );
+  }
 
-updateMeal(id: string, meal: any) {
-  return this.http.put(`${this.apiUrl}/${id}`, meal);
-}
+  // 🔹 Delete meal
+  deleteMeal(id: string) {
+    return this.http.delete(`${this.apiUrl}/${id}`).pipe(
+      tap(() => {
+        const updated = this.mealsSubject.value.filter(m => m.id !== id);
+        this.mealsSubject.next(updated);
+      })
+    );
+  }
 
-getMealById(id: string) {
-  return this.http.get<any>(`${this.apiUrl}/${id}`);
-}
+  // 🔹 Get single meal (for edit form)
+  getMealById(id: string) {
+    return this.http.get<any>(`${this.apiUrl}/${id}`);
+  }
 }
